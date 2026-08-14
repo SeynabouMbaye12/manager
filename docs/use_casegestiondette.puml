@@ -1,0 +1,22 @@
+@startuml useCaseGestionDette
+
+left to right direction
+
+actor client AS C
+
+rectangle "Gestion Dettes" {
+    usecase listerHistorique AS lh
+    usecase enregisterDette AS ed 
+    usecase listerDettesClient AS ldc
+    usecase rechercherParTelephone AS RpT
+  
+}
+
+C--> lh
+C--> ed
+C--> ldc
+
+ldc ..> RpT : <<include>>
+
+@enduml
+

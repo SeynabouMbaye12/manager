@@ -1,0 +1,43 @@
+@startuml inventaire
+
+left to right direction 
+
+actor "Inventaire" as inv
+actor "Charge Stock" as cs
+actor "Admin" as ad
+
+rectangle "Inventaire" {
+
+    usecase "Voir statistique inventaire" as vsi
+    usecase "Enregistrer produit" as ep
+    usecase "Voir catalogue courant" as vcc
+
+    usecase "Enregistrer client" as ec
+    usecase "Voir répertoire client" as vrc
+
+    usecase "Enregistrer fournisseur" as ef
+    usecase "Voir répertoire fournisseur" as vrf
+
+    usecase "Se connecter" as sc
+}
+
+inv --> ep
+inv --> ef
+inv --> ec
+inv --> vsi
+inv --> vcc
+
+ec ..> vrc : <<include>>
+ef ..> vrf : <<include>>
+
+vsi ..> sc : <<include>>
+ep ..> sc : <<include>>
+vcc ..> sc : <<include>>
+ef ..> sc : <<include>>
+ec ..> sc : <<include>>
+
+ad ..|> cs
+cs ..|> inv
+
+
+@enduml

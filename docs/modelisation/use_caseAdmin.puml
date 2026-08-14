@@ -1,0 +1,30 @@
+@startuml usecase gestionManager
+
+left to right direction 
+
+actor admin as u
+
+Rectangle "gestion vente" {
+    
+    usecase "Lister statistiques" as LS
+    usecase "Voir encaissements" as VE
+    usecase "Voir en cours clients total" as VECT
+    usecase "Voir commandes enregistrées" as VCE
+
+    usecase "Enregistrer vente" as EV
+    usecase "Sélectionner client" as SC
+    usecase "Ajouter article" as AA
+    usecase "Sélectionner article" as SA
+    usecase "Saisir quantité" as SQ
+
+    usecase "Sélectionner mode règlement" as SMR
+    usecase "Saisir montant versement" as SMV
+
+    usecase "Lister commandes" as LC
+    usecase "Voir lignes" as VL 
+    usecase "se connecter" as sc
+}
+ 
+
+
+@enduml

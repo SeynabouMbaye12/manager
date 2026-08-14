@@ -1,0 +1,75 @@
+@startuml Diagramme_Classe_Cotisation
+
+class Client {
+     id 
+     nom 
+     prenom 
+     adresse 
+     tel 
+     montant 
+     photo 
+}
+
+class Dette {
+     id 
+     date 
+     datePaiement 
+     montantDette 
+     montantRestant 
+}
+
+class Fournisseur{
+     id
+     nom 
+     telephone 
+     adresse 
+}
+
+class Commande{
+     id 
+     date_de_commande 
+     nomde_commande
+}
+
+class  Approvisionnement{
+     id
+     refBL 
+     date
+}
+
+class Paiement{
+     id 
+     date_de_paiement 
+     montantpaiement
+}
+
+class LigneAppro{
+    id 
+    prixAchatReel
+    qteAppro
+    qteRecue
+}
+
+class Produit{
+    id 
+    nom
+    nomArticle
+}
+
+class ventes{
+    id
+    nom_de_vente
+    Client
+    facture
+}
+
+class Reception{
+    refBL
+    fournisseur
+}
+
+Client "1" --> "1--*" Dette 
+Client ""
+
+
+@enduml

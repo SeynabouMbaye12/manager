@@ -1,0 +1,31 @@
+@startuml
+
+Rectangle "Fournisseur"{
+    usecase "Lister produits en faible stock" as lp
+    usecase "lister Rapprochement entree" as lr
+    usecase "lister approvisionnement" as la
+    usecase "enregistrer  approvisionnement" as ec
+    usecase "enregitrer fournisseur" as ef
+
+    usecase "filtrer sur statut" as fs
+    usecase "filtrer sur Fournisseur" as ff
+    usecase "Voir articles d'un approvisionnement " as va
+    usecase "receptionner approvisionnement " as ra
+    usecase "faire un approvisionnement sur un produit " as fa
+}
+
+
+U --> la
+U --> lp
+U --> lr
+U --> ec
+U --> ef
+
+
+la <..fs:<<extend>>
+la  <..ff:<<extend>>
+la  <..va:<<extend>>
+la  <..ra:<<extend>>
+lp <..fa:<<extend>> 
+
+@enduml
