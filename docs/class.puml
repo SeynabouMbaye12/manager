@@ -4,25 +4,26 @@ class Client {
      id 
      nom 
      prenom 
-     adresse 
-     tel 
      montant 
-     photo 
-}
+     tel 
+     email
+     } 
 
 class Dette {
      id 
-     date 
-     datePaiement 
-     montantDette 
-     montantRestant 
+     datecreation
+     client 
+     montantInitial
+     montantpaye
+     statut
 }
 
 class Fournisseur{
      id
-     nom 
+     nomentreprise 
      telephone 
      adresse 
+     email
 }
 
 class Commande{
@@ -35,12 +36,14 @@ class  Approvisionnement{
      id
      refBL 
      date
+     Fournisseur
 }
 
 class Paiement{
      id 
      date_de_paiement 
-     montantpaiement
+     montantversement
+     dette
 }
 
 class LigneAppro{
@@ -52,24 +55,27 @@ class LigneAppro{
 
 class Produit{
     id 
-    nom
     nomArticle
+    prix
+    stockInitial
 }
 
-class ventes{
+class ventes( 
     id
-    nom_de_vente
-    Client
-    facture
-}
+    Produit
+    montantversee
+    client
+    reglement
+);
 
-class Reception{
+class Receptionne{
     refBL
     fournisseur
 }
 
-Client "1" --> "1--*" Dette 
-Client ""
-
+Client "1" --> "0--*" Dette    
+Dette "1"-->"0--*" Paiement 
+Ventes "0--*" -->"1--*" Produit
+Approvisionnement "0--*"-->"1" Fournisseur
 
 @enduml
