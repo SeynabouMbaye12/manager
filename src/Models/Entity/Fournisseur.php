@@ -6,6 +6,6 @@ class Fournisseur{
      public string $telephone ;
      public string $adresse ;
      public string $email ;
-     public string $client_id ;
+     public Client $client_id ;
      
 }

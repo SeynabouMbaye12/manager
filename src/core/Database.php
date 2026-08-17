@@ -1,72 +1,31 @@
 <?php
 
-function connexionDB():PDO{
 
-try {
-    $pdo = new PDO(
-        "pgsql:host=localhost;dbname=MANAGER;port=5432",
-        "postgres",
-        "DUCHE"
-    );
+class Database {
 
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_ASSOC);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-    return $pdo;
-} catch ( Exception $ex) {
-    die('Erreur:'.$ex->getMessage());
+    // Variable pour garder la connexion. Au début elle est vide
+    private static $connexion = null; 
+
+    // Fonction pour avoir la connexion
+    public static function getConnexion() {
+        
+        // Si la connexion n'existe pas encore
+        if ($connexion == null) {
+            
+            // Alors on la crée 1 seule fois
+            try {
+                $connexion = new PDO("pgsql:host=localhost;dbname=MANAGER;charset=utf8", "postgres", "DUCHE");
+                $connexion->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+                
+            } catch(PDOException $e) {
+                echo "Erreur : " . $e->getMessage();
+            }
+        }
+        
+        // On renvoie la connexion. Que ce soit la nouvelle ou l'ancienne
+        return $connexion;
+    }
 }
-
-}
-
-function deconnecteDB():PDO{
-
-static $pdo = null;
-
-if($pdo == null){
-
-$pdo = new PDO(
-        "pgsql:host=localhost;dbname=erp.db;port=5432",
-        "postgres",
-        "1234"
-    );
-
-    $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE,PDO::FETCH_ASSOC);
-    $pdo->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-   
-
-}
-
-     return $pdo;
-}
-
-
-function query(PDO $pdo,string $sql, bool $single = true):array{
-     $query = $pdo->query($sql);
-    return $single ? $query->fetch():$query->fetchAll();
-    
-
-}
-
-function prepare(PDO $pdo,string $sql, array $datas) {
-    $prepare = $pdo->prepare($sql);
-    $prepare->execute($datas);
-    return $prepare;
-}
-
-function executeQuery(PDO $pdo,string $sql, array $datas, bool $single = true) : array {
-   $statement= prepare($pdo, $sql,  $datas);
-   
-    return $single ? $statement->fetch():$statement->fetchAll();
-}
-
-function executeUpdate(PDO $pdo, string $sql, array $datas) : int {
-    prepare($pdo, $sql,  $datas);
-    
-    return (str_starts_with(strtoupper($sql), 'INSERT'))  ? $pdo->lastInsertId() : $prepare->rowCount();
-}
-
-   
-
 
    
 

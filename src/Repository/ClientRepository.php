@@ -2,7 +2,7 @@
 
 class ClientRepository{
     public function getAllClient(){
-        $db = connexionDB();
+         $db = Database::getConnexion();
         $sql =" SELECT * FROM client";
 
         return query($db,$sql,false);
@@ -11,10 +11,24 @@ class ClientRepository{
     }
 
     public function insertClient(){
-        $db = connexionDB();
-        $sql = " INSERT INTO client(id,nom,prenom,montant,telephone,email)
-        VALUES
-        (1,'mbaye','awa',20000,'774438925','awa@gmail.com'),";
-    }
+        $db = Database::getConnexion();
+        $sql = " INSERT INTO client(nom,prenom,montant,telephone,email)
+                VALUES
+                (:nom,:prenom,:montant,:telephone,:email),";
+   
+         $stmt = $db->prepare($sql);
+            
+         $stmt->execute([
+         ':nomArticle' => $client->nomArticle,
+         ':prenom' => $client->prix,
+         ':montant' => $client->stockInitial,
+         ':telephone'=>$Client->telephone,
+         ':email'=>$client->email
+         
+        ]);
 
+
+
+     }
+    
 }

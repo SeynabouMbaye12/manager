@@ -13,6 +13,11 @@ j'ai cree les dossier Models et Entity et leur fichiers en POO jai mis aussi les
 
 j'ai réorganisé le Dossier Models et Entity, j'ai ajouté les fonctions et la Requete prepare.
 
+j'avais oublier de modifier le Database en mode SINGLETON heuh je l'ai fait par beaucoup de difficulter 
+
+j'ai remplis les autres fichier manquant sur le Dossier Ripostory
+
+
 
 
 
